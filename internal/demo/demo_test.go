@@ -180,8 +180,8 @@ func TestAPIReadsRefusesAndStaysShut(t *testing.T) {
 			t.Errorf("%s: %d", p, res.StatusCode)
 		}
 	}
-	if res, body := e.do(e.portal, http.MethodGet, "/robots.txt", nil); res.StatusCode != http.StatusOK || !strings.Contains(body, "Disallow: /") ||
-		res.Header.Get("X-Robots-Tag") == "" {
+	if res, body := e.do(e.portal, http.MethodGet, "/robots.txt", nil); res.StatusCode != http.StatusOK || strings.Contains(body, "Disallow") ||
+		!strings.Contains(res.Header.Get("X-Robots-Tag"), "noindex") {
 		t.Errorf("robots on the portal: %d %q", res.StatusCode, body)
 	}
 }

@@ -84,8 +84,12 @@ func WithClientIP(next http.Handler, trusted []*net.IPNet) http.Handler {
 	})
 }
 
-// robots keeps both hosts out of search engines: a demo is not content.
-const robots = "User-agent: *\nDisallow: /\n"
+// robots lets crawlers in on purpose. A demo is not content, and what keeps
+// both hosts out of search engines is the X-Robots-Tag header on every answer:
+// a crawler has to fetch a page to read it. With "Disallow: /" Google never
+// saw the header and listed the hosts as "Indexed, though blocked by
+// robots.txt" (MESHSAT-1897).
+const robots = "User-agent: *\nAllow: /\n"
 
 // common answers what both listeners answer the same way (the health check
 // and robots.txt) and sets the headers every answer carries.
