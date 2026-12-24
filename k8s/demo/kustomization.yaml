@@ -26,4 +26,4 @@ resources:
 
 images:
   - name: ghcr.io/meshsat/meshsat
-    digest: sha256:93f6940fb18c078d2a59190b66b97a1e70b4b3e8bbe6451d979a820d335091c1  # demo-6aa56435 (2026-11-13)
+    digest: sha256:53e565797d636af0f71cbec415aa8f8fc69033568d604696a9b05bc684e5a2a0  # demo-b8ba8780 (2026-12-24)
